@@ -1,5 +1,5 @@
 ;; Load the core functions
-(load "src/core.lisp")
+(load "../src/core.lisp")
 
 ;; Simple test cases for tree operations
 (defun run-tests ()
@@ -13,18 +13,20 @@
                                       (getf tree :children)
                                       :key (lambda (child) (getf child :value)))
                                 :children))))
-    (print "Insert test passed"))
+    (format t "✓ Insert test passed~%"))
 
   ;; Test: Delete a node
   (let ((tree (make-node 'root (list (make-node 'child1) (make-node 'child2)))))
     (delete-node tree 'child1)
     (assert (null (find 'child1 (mapcar (lambda (child) (getf child :value)) (getf tree :children)))))
-    (print "Delete test passed"))
+    (format t "✓ Delete test passed~%"))
 
   ;; Test: Update a node's value
   (let ((tree (make-node 'root (list (make-node 'child1) (make-node 'child2)))))
     (update-node tree 'child1 'updated-child)
     (assert (find 'updated-child (mapcar (lambda (child) (getf child :value)) (getf tree :children))))
-    (print "Update test passed")))
+    (format t "✓ Update test passed~%"))
+
+  (format t "All core tests passed! ✓~%"))
 
 (run-tests)
